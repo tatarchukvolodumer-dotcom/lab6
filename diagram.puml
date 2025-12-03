@@ -1,0 +1,80 @@
+@startuml
+class work6.Main {
++ {static} void main(String[])
+}
+
+class work6.task1.VariableExpression {
+- String variable
++ double evaluate(VariableMap)
+}
+
+
+class work6.task2.ConcreteProductA1 {
+- RelationTable table
++ void display()
+}
+
+
+class work6.task2.ConcreteFactory1 {
++ AbstractProduct createProductA()
++ AbstractProduct createProductB()
+}
+
+class work6.task2.ConcreteProductB1 {
+- RelationTable table
++ void display()
+}
+
+
+interface work6.task2.AbstractProduct {
+~ void display()
+}
+
+class work6.task2.RelationTable {
+- String tableName
+- List<String> columns
+- List<Map<String,Object>> rows
++ void addRow(Map<String,Object>)
++ List<Map<String,Object>> getRows()
++ void display()
+}
+
+
+interface work6.task1.ExpressionElement {
+~ double evaluate(VariableMap)
+}
+
+class work6.task1.ExpressionEvaluator {
++ {static} double evaluateExpression(ExpressionElement,VariableMap)
+}
+
+class work6.task1.VariableMap {
+- {static} VariableMap instance
+- Map<String,Double> variables
++ {static} VariableMap getInstance()
++ void addVariable(String,double)
++ double getValue(String)
+}
+
+
+interface work6.task2.AbstractFactory {
++ AbstractProduct createProductA()
++ AbstractProduct createProductB()
+}
+
+class work6.task1.CompositeExpression {
+- ExpressionElement left
+- ExpressionElement right
+- String operator
++ double evaluate(VariableMap)
+}
+
+
+
+
+work6.task1.ExpressionElement <|.. work6.task1.VariableExpression
+work6.task2.AbstractProduct <|.. work6.task2.ConcreteProductA1
+work6.task2.AbstractFactory <|.. work6.task2.ConcreteFactory1
+work6.task2.AbstractProduct <|.. work6.task2.ConcreteProductB1
+work6.task1.ExpressionElement <|.. work6.task1.CompositeExpression
+@enduml
